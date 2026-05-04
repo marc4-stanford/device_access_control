@@ -1,0 +1,72 @@
+set_rule:
+  name: Set Access Rule
+  description: Add or update a device access rule for a user.
+  fields:
+    user_id:
+      name: User ID
+      description: The Home Assistant user ID to apply this rule to.
+      required: true
+      selector:
+        text:
+    scope_type:
+      name: Scope Type
+      description: What type of scope this rule applies to.
+      required: true
+      selector:
+        select:
+          options:
+            - entity
+            - domain
+            - area
+            - device
+            - label
+    scope_value:
+      name: Scope Value
+      description: The entity ID, domain name, area ID, device ID, or label to apply this rule to.
+      required: true
+      selector:
+        text:
+    action:
+      name: Action
+      description: What to do when this rule matches.
+      required: true
+      selector:
+        select:
+          options:
+            - allow
+            - deny
+            - readonly
+    rule_id:
+      name: Rule ID
+      description: Optional. Specify to update an existing rule.
+      required: false
+      selector:
+        text:
+    name:
+      name: Rule Name
+      description: Optional friendly name for this rule.
+      required: false
+      selector:
+        text:
+
+delete_rule:
+  name: Delete Access Rule
+  description: Remove a specific access rule by ID.
+  fields:
+    rule_id:
+      name: Rule ID
+      description: The ID of the rule to delete.
+      required: true
+      selector:
+        text:
+
+clear_user_rules:
+  name: Clear All User Rules
+  description: Remove all access rules for a specific user.
+  fields:
+    user_id:
+      name: User ID
+      description: The Home Assistant user ID whose rules should be cleared.
+      required: true
+      selector:
+        text:

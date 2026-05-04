@@ -1,0 +1,12 @@
+{
+  "domain": "device_access_control",
+  "name": "Device Access Control",
+  "version": "1.0.0",
+  "documentation": "https://github.com/your-repo/ha-device-access-control",
+  "issue_tracker": "https://github.com/your-repo/ha-device-access-control/issues",
+  "dependencies": ["panel_custom"],
+  "codeowners": [],
+  "requirements": [],
+  "iot_class": "local_push",
+  "config_flow": true
+}
