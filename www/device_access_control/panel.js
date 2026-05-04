@@ -706,3 +706,34 @@ class DeviceAccessControlPanel extends HTMLElement {
 }
 
 customElements.define('device-access-control-panel', DeviceAccessControlPanel);
+
+// Strategy setup helper — appended to panel
+(function patchPanelForStrategy() {
+  const _orig = DeviceAccessControlPanel.prototype._renderContent;
+  DeviceAccessControlPanel.prototype._renderContent = function () {
+    _orig.call(this);
+    const content = this.shadowRoot.getElementById("content");
+    if (!content) return;
+    const guide = document.createElement("div");
+    guide.innerHTML = `
+      <div class="card" style="margin-top:20px">
+        <div class="card-header"><h2>🗺️ Lovelace Dashboard Strategy</h2></div>
+        <div class="card-body" style="font-size:.88rem;line-height:1.7">
+          <p style="margin:0 0 10px">Auto-generate a filtered dashboard for each user using the <strong>dac-strategy</strong>.</p>
+          <strong>Step 1</strong> — Add the strategy script as a Lovelace resource:<br>
+          <em>Settings → Dashboards → ⋮ → Resources → Add resource</em><br>
+          URL: <code>/local/device_access_control/strategy.mjs</code> &nbsp; Type: <strong>JavaScript module</strong>
+          <br><br>
+          <strong>Step 2</strong> — Create a new dashboard and set its strategy in Raw Config Editor:
+          <pre style="background:var(--dac-bg);padding:12px;border-radius:8px;overflow-x:auto;font-size:.82rem">strategy:
+  type: custom:dac-strategy
+  options:
+    group_by: area        # area | domain | none
+    show_readonly: true   # show read-only entities greyed out
+    hide_denied: true     # hide denied entities entirely</pre>
+          <strong>Step 3</strong> — Share the dashboard URL with the restricted user. They'll only see what their rules allow.
+        </div>
+      </div>`;
+    content.appendChild(guide);
+  };
+})();
