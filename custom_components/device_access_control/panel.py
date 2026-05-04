@@ -16,7 +16,7 @@ async def async_register_panel(hass: HomeAssistant) -> None:
         sidebar_title=PANEL_TITLE,
         sidebar_icon=PANEL_ICON,
         frontend_url_path=PANEL_URL,
-        module_url="/local/device_access_control/panel.js",
+        module_url="/local/device_access_control/panel.mjs",
         embed_iframe=False,
         require_admin=True,
     )
